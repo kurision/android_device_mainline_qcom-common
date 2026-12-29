@@ -1,0 +1,2 @@
+# The whole eMMC, for the partition table
+type vendor_gpt_block_device, dev_type;

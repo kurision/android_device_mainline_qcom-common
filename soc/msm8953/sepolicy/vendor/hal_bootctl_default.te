@@ -1,0 +1,6 @@
+# Boot slot attributes in the partition table
+allow hal_bootctl_default vendor_gpt_block_device:blk_file rw_file_perms;
+allowxperm hal_bootctl_default vendor_gpt_block_device:blk_file ioctl { BLKSSZGET };
+
+# It looks up which disk the slots are on
+allow hal_bootctl_default { block_device system_block_device }:blk_file getattr;
