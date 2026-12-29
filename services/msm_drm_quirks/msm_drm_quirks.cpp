@@ -93,7 +93,9 @@ int Work(int fd) {
     SetProperty(kPropPrefix + "gles_version", std::to_string(GetGlesVersion(gpu_id)));
 
     // Adreno 5xx Mesa Freedreno quirks
-    if (gpu_id >= 500 && gpu_id <= 599) {
+    // Adreno 506 renders in GMEM: sysmem is about four times slower there, and
+    // Mesa now programs its bank bit and colour cache correctly.
+    if (gpu_id >= 500 && gpu_id <= 599 && gpu_id != 506) {
         SetProperty(kMesaFdMesaDebugProp, "sysmem");
     }
 
