@@ -1,0 +1,6 @@
+/(vendor|system/vendor)/bin/ModemManager	u:object_r:vendor_modemmanager_exec:s0
+/(vendor|system/vendor)/bin/dbus-daemon	u:object_r:vendor_dbus_daemon_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.mm-radio-service	u:object_r:hal_radio_default_exec:s0
+/(vendor|system/vendor)/bin/qmi-proxy	u:object_r:vendor_modemmanager_exec:s0
+
+/data/vendor/dbus(/.*)?	u:object_r:vendor_dbus_data_file:s0

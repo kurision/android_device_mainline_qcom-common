@@ -1,0 +1,24 @@
+# ModemManager, and qmi-proxy that it starts.
+type vendor_modemmanager, domain;
+type vendor_modemmanager_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_modemmanager)
+allow vendor_modemmanager vendor_modemmanager_exec:file execute_no_trans;
+
+# D-Bus
+allow vendor_modemmanager vendor_data_file:dir search;
+allow vendor_modemmanager vendor_dbus_data_file:dir search;
+allow vendor_modemmanager vendor_dbus_data_file:sock_file write;
+allow vendor_modemmanager vendor_dbus_daemon:unix_stream_socket connectto;
+
+# The modem
+allow vendor_modemmanager self:qipcrtr_socket create_socket_perms_no_ioctl;
+
+# The network interfaces of the modem
+allow vendor_modemmanager self:capability net_admin;
+allow vendor_modemmanager self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow vendor_modemmanager self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read nlmsg_write nlmsg };
+allowxperm vendor_modemmanager self:netlink_route_socket nlmsg { RTM_GETLINK RTM_SETLINK };
+# if_nametoindex()
+allow vendor_modemmanager self:udp_socket create_socket_perms;
+allowxperm vendor_modemmanager self:udp_socket ioctl SIOCGIFINDEX;
+r_dir_file(vendor_modemmanager, sysfs_type)
