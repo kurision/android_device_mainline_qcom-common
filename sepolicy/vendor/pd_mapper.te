@@ -8,3 +8,5 @@ allow pd_mapper kmsg_debug_device:chr_file rw_file_perms;
 allow pd_mapper self:qipcrtr_socket { create getattr read setopt write };
 allow pd_mapper vendor_sysfs_remoteproc:dir { open read search };
 allow pd_mapper vendor_sysfs_remoteproc:file { open read };
+
+allow pd_mapper vendor_sysfs_remoteproc:lnk_file read;

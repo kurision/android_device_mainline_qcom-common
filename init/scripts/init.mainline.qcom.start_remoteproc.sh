@@ -9,7 +9,8 @@ PROP_PREFIX="vendor.remoteproc"
 TRIGGER_START_PROP="${PROP_PREFIX}.trigger_start"
 
 function print_log() {
-    echo "${LOG_TAG}: $@" | tee /dev/kmsg
+    echo "${LOG_TAG}: $@"
+    echo "${LOG_TAG}: $@" > /dev/kmsg
 }
 
 function get_remoteproc_prop() {

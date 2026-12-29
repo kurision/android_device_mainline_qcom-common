@@ -1,2 +1,9 @@
+allow kernel firmware_mnt_file:system firmware_load;
 r_dir_file(kernel, firmware_mnt_file)
 r_dir_file(kernel, wcnss_persist_file)
+
+# The kernel may not read the persist partition: ueventd loads the firmware
+# that links to it, see ueventd.te
+dontaudit kernel mnt_vendor_file:dir search;
+dontaudit kernel mnt_vendor_file:file r_file_perms;
+dontaudit kernel mnt_vendor_file:system firmware_load;
